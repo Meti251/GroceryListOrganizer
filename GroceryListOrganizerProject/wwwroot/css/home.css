@@ -1,0 +1,213 @@
+/* General body styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    background-image: url('ShoppingList.png');
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Top navigation bar styling */
+nav {
+    background-color: #333;
+    overflow: hidden;
+}
+
+/* Style for the navbar */
+.navbar {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex; /* Use flexbox for alignment */
+    justify-content: space-between; /* Distribute space between logo and links */
+    align-items: center; /* Center items vertically */
+}
+
+/* Ensure links are in a horizontal row */
+.navbar-links {
+    list-style-type: none; /* Remove default list styling */
+    margin: 0; /* Remove default margin */
+    padding: 0; /* Remove default padding */
+    display: flex; /* Use flexbox for the links */
+}
+
+.navbar-links li {
+    margin-left: 10px; /* Space between links */
+}
+
+.navbar-links li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    display: block; /* Make links fill the entire area */
+}
+
+.navbar-links li a:hover {
+    background-color: #555;
+    color: #fff;
+}
+.logo img {
+    height: 40px; /* Set the height */
+    width: auto;  /* Ensure it scales proportionally */
+}
+.main-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    flex-grow: 1;
+    background-color: rgba(255, 255, 255, 0.8); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+/* Make sure the main section grows to fill available space */
+}
+
+/* Welcome message styling */
+.welcome-message {
+    text-align: center;
+    margin: 20px;
+}
+
+#welcomeUser {
+    color: #333;
+    font-size: 24px;
+}
+
+/* Add more styles as needed for your grocery list and other sections */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    width: 500px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.input-section {
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 200px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+.list-section {
+    display: flex;
+    justify-content: space-between;
+}
+
+.list-box {
+    width: 45%;
+}
+
+.list-box h2 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: 5px;
+    /* background-color: #f8f9fa; */
+    margin-bottom: 5px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+li button {
+    background-color: #007bff;
+    color: white;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+li button:hover {
+    background-color: #0056b3;
+}
+
+#clearListButton {
+    margin-top: 20px;
+    background-color: #ffc107;
+}
+
+#clearListButton:hover {
+    background-color: #e0a800;
+}
+
+/* Footer styling */
+footer {
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-content p {
+    margin: 0;
+}
+
+.footer-links {
+    list-style-type: none;
+    padding: 0;
+}
+
+.footer-links li {
+    display: inline;
+    margin-left: 15px;
+}
+
+.footer-links li a {
+    color: rgb(172, 17, 17);
+    text-decoration: none;
+}
+
+.footer-links li a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,63 @@
+@model IEnumerable<(GroceryListOrganizerProject.Models.Users, List<string>)>
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-5 text-white">Admin Dashboard</h1>
+        <a href="@Url.Action("CreateUser", "Admin")" class="btn btn-primary btn-lg">
+            <i class="bi bi-person-plus"></i> Add New User
+        </a>
+    </div>
+    <p class="lead text-white">Welcome, Admin! Manage your users below:</p>
+
+    <!-- White background container -->
+    <div class="p-4 bg-white rounded shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var (user, roles) in Model)
+                    {
+                        var role = roles.Count > 0 ? roles[0] : "No Role"; // Assuming first role
+                        <tr>
+                            <td>@user.Id</td>
+                            <td>@user.FullName</td>
+                            <td>@user.Email</td>
+                            <td>@role</td>
+                            <td>
+                                <span class="badge @(user.IsActive ? "bg-success" : "bg-secondary")">
+                                    @(user.IsActive ? "Active" : "Inactive")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a href="@Url.Action("EditUser", "Admin", new { id = user.Id })" 
+                                       class="btn btn-sm btn-warning" title="Edit User">
+                                        <i class="bi bi-pencil-square"></i> Edit
+                                    </a>
+                                    <a href="@Url.Action("ToggleStatus", "Admin", new { id = user.Id })" 
+                                       class="btn btn-sm @(user.IsActive ? "btn-danger" : "btn-success")" 
+                                       title="@(user.IsActive ? "Deactivate" : "Activate") User">
+                                        <i class="bi @(user.IsActive ? "bi-x-circle" : "bi-check-circle")"></i> 
+                                        @(user.IsActive ? "Deactivate" : "Activate")
+                                    </a>
+                                    <a href="@Url.Action("DeleteUser", "Admin", new { id = user.Id })" 
+                                       class="btn btn-sm btn-danger" title="Delete User">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

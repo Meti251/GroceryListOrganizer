@@ -1,0 +1,36 @@
+@using Microsoft.AspNetCore.Identity
+
+@inject SignInManager<Users> SignInManager
+@inject UserManager<Users> UserManager
+@model GroceryListOrganizerProject.Models.GroceryItem
+<div class="container">
+<h2>Create Grocery Item</h2>
+
+<form asp-area="" asp-controller="Grocery" asp-action="Create" method="post">
+
+    <div class="form-group">
+        <label for="Name">Item Name</label>
+        <input type="text" class="form-control" id="Name" name="Name" required />
+    </div>
+     <div class="form-group">
+        <label for="Category">Category</label>
+        <select asp-for="Category" asp-items="ViewBag.Categories" class="form-control"></select>
+        <span asp-validation-for="Category" class="text-danger"></span>
+    </div>
+   <div class="form-group">
+    
+    <input asp-for="IsPurchased" type="hidden"  value="false" class="form-check-input" />
+    <span asp-validation-for="IsPurchased" class="text-danger"></span>
+</div>
+
+
+    <!-- Hidden field for UserId -->
+    <!-- Hidden UserId Field -->
+ @if (SignInManager.IsSignedIn(User))
+ {
+     <input type="hidden" name="UserId" value="@UserManager.GetUserId(User)" />
+ }
+
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+</div>

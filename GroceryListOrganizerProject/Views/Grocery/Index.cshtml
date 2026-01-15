@@ -1,0 +1,34 @@
+@using GroceryListOrganizerProject.Models
+
+@model IEnumerable<GroceryListOrganizerProject.Models.GroceryItem>
+
+@{
+    ViewData["Title"] = "Your Grocery List";
+}
+
+<h1>Your Grocery List</h1>
+
+<table class="table shadow-lg">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Purchased</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@(item.IsPurchased ? "Yes" : "No")</td>
+                <td>
+                    <a href="@Url.Action("Edit", "Grocery", new { id = item.Id })">Edit</a> |
+                    <a href="@Url.Action("Delete", "Grocery", new { id = item.Id })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("Create", "Grocery")">Add a new grocery item</a>

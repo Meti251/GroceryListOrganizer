@@ -1,0 +1,15 @@
+@model GroceryListOrganizerProject.Models.Users
+
+@{
+    ViewData["Title"] = "Delete User Confirmation";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>Are you sure you want to delete the user <strong>@Model.FullName</strong>?</p>
+
+<form method="post">
+   
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="@Url.Action("AdminDashboard")" class="btn btn-secondary">Cancel</a>
+</form>

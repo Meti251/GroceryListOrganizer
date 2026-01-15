@@ -1,0 +1,14 @@
+# .NET
+bin/
+obj/
+
+# User-specific files
+.vs/
+.vscode/
+
+# App secrets
+appsettings.Development.json
+
+# OS
+.DS_Store
+Thumbs.db

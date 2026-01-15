@@ -1,0 +1,90 @@
+@model IEnumerable<GroceryListOrganizerProject.Models.GroceryItem>
+
+<div class="container">
+    <h2>Grocery Items</h2>
+
+    <p>
+        <a href="@Url.Action("Create")" class="btn btn-primary">Create New Item</a>
+    </p>
+
+    <!-- Filter by Category -->
+    <form asp-action="List" method="get">
+        <div class="form-group">
+            <label for="Category">Filter by Category:</label>
+            <select class="form-control" id="Category" name="category" onchange="this.form.submit()">
+                <option value="" selected="@string.IsNullOrEmpty(ViewBag.SelectedCategory as string)">All Categories</option>
+                @if (ViewBag.Categories != null)
+                {
+                    foreach (var category in (List<SelectListItem>)ViewBag.Categories)
+                    {
+                        <option value="@category.Value" selected="@(ViewBag.SelectedCategory == category.Value)">
+                            @category.Text
+                        </option>
+                    }
+                }
+            </select>
+        </div>
+    </form>
+
+    <!-- Unpurchased Items Section -->
+    <h3>Unpurchased Items</h3>
+    <table class="table shadow-lg bg-info p-4">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Where(i => !i.IsPurchased))
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Category</td>
+                    <td>
+                        <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-warning">Edit</a>
+                        <a href="@Url.Action("Delete", new { id = item.Id })" class="btn btn-danger">Delete</a>
+                        
+                        <!-- Toggle Purchase Status -->
+                        <form asp-action="TogglePurchaseStatus" method="post" style="display: inline;">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="btn btn-success">Mark as Purchased</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Purchased Items Section -->
+    <h3>Purchased Items</h3>
+    <table class="table shadow-lg bg-info p-4">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Where(i => i.IsPurchased))
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Category</td>
+                    <td>
+                        <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-warning">Edit</a>
+                        <a href="@Url.Action("Delete", new { id = item.Id })" class="btn btn-danger">Delete</a>
+                        
+                        <!-- Toggle Purchase Status -->
+                        <form asp-action="TogglePurchaseStatus" method="post" style="display: inline;">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="btn btn-secondary">Mark as Not Purchased</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

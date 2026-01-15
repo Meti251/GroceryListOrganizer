@@ -1,0 +1,13 @@
+@using GroceryListOrganizerProject.Models
+
+@model GroceryListOrganizerProject.Models.GroceryItem
+
+<h1>Are you sure you want to delete this item?</h1>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <div>
+        <button type="submit">Yes, Delete</button>
+        <a href="@Url.Action("Index", "Grocery")">Cancel</a>
+    </div>
+</form>
