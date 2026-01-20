@@ -14,12 +14,27 @@ A full-stack web application that allows users to create, manage, and organize g
 - Entity Framework Core
 - SQL Server / LocalDB
 - Razor Views
-- Bootstrap (optional)
+- Bootstrap
 
-## 🔹 Screenshots
-📌 Login Page  
-📌 Grocery Dashboard  
-📌 Add/Edit Items  
+## 📸 Screenshots
+
+### Login
+![Login page ](screenshots/login.png) 
+
+### Register
+![Reigstration Page](screenshots/register.png)
+
+### Grocery Dashboard
+![Grocery Dashboard](screenshots/dashboard.png)
+
+### Add Grocery Item
+![Add Items](screenshots/additem.png)
+
+### Edit Grocery Item
+![Edit Items](screenshots/edititem.png)
+
+### Remove Grocery Item
+![Remove Items](screenshots/removeitem.png)
 
 ## 🔹 How to Run Locally
 ```bash
