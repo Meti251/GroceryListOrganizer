@@ -19,22 +19,22 @@ A full-stack web application that allows users to create, manage, and organize g
 ## 📸 Screenshots
 
 ### Login
-![Login page ](screenshots/login.png) 
+![Login Page](GroceryListOrganizerProject/screenshots/login.png)
 
 ### Register
-![Reigstration Page](screenshots/register.png)
+![Reigstration Page](GroceryListOrganizerProject/screenshots/register.png)
 
 ### Grocery Dashboard
-![Grocery Dashboard](screenshots/dashboard.png)
+![Grocery Dashboard](GroceryListOrganizerProject/screenshots/dashboard.png)
 
 ### Add Grocery Item
-![Add Items](screenshots/additem.png)
+![Add Items](GroceryListOrganizerProject/screenshots/additem.png)
 
 ### Edit Grocery Item
-![Edit Items](screenshots/edititem.png)
+![Edit Items](GroceryListOrganizerProject/screenshots/edititem.png)
 
 ### Remove Grocery Item
-![Remove Items](screenshots/removeitem.png)
+![Remove Items](GroceryListOrganizerProject/screenshots/removeitem.png)
 
 ## 🔹 How to Run Locally
 ```bash
